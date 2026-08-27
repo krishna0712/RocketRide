@@ -1,0 +1,10 @@
+[
+ {"case_id":"H-001","insurer":"ABC Insurance","denial_code":"PA-001","procedure":"Emergency Surgery","argument":"Emergency exemption under ABC-PA-2026 with signed emergency and procedure notes","evidence":["emergency encounter note","procedure note"],"outcome":"overturned","recovered_amount":180000},
+ {"case_id":"H-002","insurer":"ABC Insurance","denial_code":"PA-001","procedure":"Emergency Surgery","argument":"Emergency exemption asserted without encounter note","evidence":["procedure note"],"outcome":"upheld","recovered_amount":0},
+ {"case_id":"H-003","insurer":"ABC Insurance","denial_code":"DOC-004","procedure":"Imaging","argument":"Missing signed order supplied","evidence":["signed order"],"outcome":"overturned","recovered_amount":22000},
+ {"case_id":"H-004","insurer":"XYZ Health","denial_code":"PA-001","procedure":"Emergency Surgery","argument":"Emergency exception under XYZ policy","evidence":["ED note","operative note"],"outcome":"overturned","recovered_amount":155000},
+ {"case_id":"H-005","insurer":"ABC Insurance","denial_code":"CO-016","procedure":"Outpatient procedure","argument":"Corrected modifier and coding worksheet","evidence":["coding worksheet"],"outcome":"overturned","recovered_amount":14000},
+ {"case_id":"H-006","insurer":"ABC Insurance","denial_code":"TF-001","procedure":"Therapy","argument":"Timely filing disputed without receipt","evidence":[],"outcome":"upheld","recovered_amount":0},
+ {"case_id":"H-007","insurer":"LMN Assurance","denial_code":"MN-002","procedure":"Inpatient stay","argument":"Medical-necessity review","evidence":["progress notes"],"outcome":"upheld","recovered_amount":0},
+ {"case_id":"H-008","insurer":"ABC Insurance","denial_code":"PA-001","procedure":"Emergency Surgery","argument":"Emergency exemption with contemporaneous notes","evidence":["emergency encounter note","procedure note","timeline"],"outcome":"overturned","recovered_amount":210000}
+]

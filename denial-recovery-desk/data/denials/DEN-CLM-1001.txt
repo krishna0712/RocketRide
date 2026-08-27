@@ -1,0 +1,8 @@
+SYNTHETIC DEMO DOCUMENT — NOT REAL PATIENT DATA
+Claim: CLM-1001
+Insurer: ABC Insurance
+Denial code: PA-001
+Reason: Prior Authorization Missing
+Denial date: 2026-08-10
+Appeal deadline: 2026-09-09
+The claim was denied because no prior-authorization identifier was included.

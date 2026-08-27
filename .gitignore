@@ -1,0 +1,9 @@
+.rocketride/
+.env
+
+# Dependencies and build output (machine-generated)
+**/node_modules/
+**/dist/
+
+# Local Python environment created at the workspace root
+/rocket/

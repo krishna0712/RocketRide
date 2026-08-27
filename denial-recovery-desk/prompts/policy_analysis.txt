@@ -1,0 +1,1 @@
+Retrieve by insurer, version/effective date, denial code, procedure, diagnosis when relevant, and authorization requirement. Quote or identify the source. If no policy is retrieved, return "Evidence not found."

@@ -1,0 +1,1 @@
+{"synthetic":true,"claim_id":"CLM-1001","patient_id":"SYN-PAT-001","insurer":"ABC Insurance","procedure":"Emergency Surgery","diagnosis":"Not disclosed in synthetic demo","claim_amount":200000,"currency":"INR","date_of_service":"2026-08-01","documents":["DEN-CLM-1001.txt","CLIN-CLM-1001.txt","POL-ABC-EMERGENCY.txt"]}

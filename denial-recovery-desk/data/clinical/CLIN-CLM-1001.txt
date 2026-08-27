@@ -1,0 +1,2 @@
+SYNTHETIC CLINICAL NOTE — NOT REAL PATIENT DATA
+Claim: CLM-1001. On 2026-08-01 the patient presented for emergency treatment and the treating team documented that delaying the emergency surgery would risk deterioration. Emergency surgery was performed. A signed encounter note and procedure note are available. No diagnosis beyond this synthetic statement is supplied.

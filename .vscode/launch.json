@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Meeting Note",
+      "type": "msedge",
+      "request": "launch",
+      "url": "https://staging.rocketride.ai:443/?appid=local.meeting-note&rrdev=1",
+      "webRoot": "${workspaceFolder}/apps/meeting-note-ui",
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${workspaceFolder}/apps/meeting-note-ui/*",
+        "webpack:///*": "*"
+      }
+    },
+    {
+      "name": "Debug Denial Recovery Desk",
+      "type": "msedge",
+      "request": "launch",
+      "url": "https://staging.rocketride.ai:443/?appid=local.denial-recovery-desk&rrdev=1",
+      "webRoot": "${workspaceFolder}/apps/denial-recovery-desk-ui",
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${workspaceFolder}/apps/denial-recovery-desk-ui/*",
+        "webpack:///*": "*"
+      }
+    }
+  ]
+}

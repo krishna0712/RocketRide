@@ -1,0 +1,1 @@
+Transparent MVP score: policy 25, clinical evidence 20, completeness 15, historical success 15, insurer match 10, contradiction 10, open deadline 5. Award only evidenced points; this is not a trained model.

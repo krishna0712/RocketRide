@@ -1,0 +1,1 @@
+Classify only from supplied evidence. Never infer absent facts. Return the denial category, reason, requirements, contradiction, appealability, confidence, and unknown fields as JSON.
