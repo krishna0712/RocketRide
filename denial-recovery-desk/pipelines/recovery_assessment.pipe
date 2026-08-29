@@ -1,1 +1,49 @@
-{"components":[{"id":"chat_1","provider":"chat","config":{"hideForm":true,"mode":"Source","parameters":{},"type":"chat"},"ui":{"position":{"x":20,"y":160}}},{"id":"prompt_1","provider":"prompt","config":{"instructions":["Return strict JSON. Apply this transparent 100-point heuristic: policy support 25, clinical evidence 20, documentation completeness 15, relevant historical success 15, insurer-specific match 10, denial-policy contradiction 10, deadline open 5. Award only evidenced points. Include score, confidence low/medium/high, awarded_points by factor, positive_factors, negative_factors, explanation, recommended_action, and human_review. Never describe this as a trained model."],"parameters":{}},"input":[{"lane":"questions","from":"chat_1"}],"ui":{"position":{"x":240,"y":160}}},{"id":"gemini_1","provider":"llm_gemini","config":{"profile":"models-gemini-3-6-flash","parameters":{},"models-gemini-3-6-flash":{"apikey":"${ROCKETRIDE_GEMINI_KEY}"}},"input":[{"lane":"questions","from":"prompt_1"}],"ui":{"position":{"x":460,"y":160}}},{"id":"response_1","provider":"response_answers","config":{"laneName":"assessment"},"input":[{"lane":"answers","from":"gemini_1"}],"ui":{"position":{"x":680,"y":160}}}],"source":"chat_1","project_id":"e2ef0a25-ce9d-4e69-ad0f-3b114324edb1","viewport":{"x":0,"y":0,"zoom":1},"version":1}
+{
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat"
+      },
+      "ui": { "position": { "x": 20, "y": 160 } }
+    },
+    {
+      "id": "prompt_1",
+      "provider": "prompt",
+      "config": {
+        "instructions": [
+          "Return strict JSON. Apply this transparent 100-point heuristic: policy support 25, clinical evidence 20, documentation completeness 15, relevant historical success 15, insurer-specific match 10, denial-policy contradiction 10, deadline open 5. Award only evidenced points. Include score, confidence low/medium/high, awarded_points by factor, positive_factors, negative_factors, explanation, recommended_action, and human_review. Never describe this as a trained model."
+        ],
+        "parameters": {}
+      },
+      "input": [{ "lane": "questions", "from": "chat_1" }],
+      "ui": { "position": { "x": 240, "y": 160 } }
+    },
+    {
+      "id": "gemini_1",
+      "provider": "llm_gemini",
+      "config": {
+        "profile": "models-gemini-3-6-flash",
+        "parameters": {},
+        "models-gemini-3-6-flash": { "apikey": "${ROCKETRIDE_GEMINI_KEY}" }
+      },
+      "input": [{ "lane": "questions", "from": "prompt_1" }],
+      "ui": { "position": { "x": 460, "y": 160 } }
+    },
+    {
+      "id": "response_1",
+      "provider": "response_answers",
+      "config": { "laneName": "assessment" },
+      "input": [{ "lane": "answers", "from": "gemini_1" }],
+      "ui": { "position": { "x": 680, "y": 160 } }
+    }
+  ],
+  "source": "chat_1",
+  "project_id": "e2ef0a25-ce9d-4e69-ad0f-3b114324edb1",
+  "viewport": { "x": 0, "y": 0, "zoom": 1 },
+  "version": 1
+}

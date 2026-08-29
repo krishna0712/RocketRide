@@ -5,8 +5,9 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from .rocketride_client import ingest_paths, run_master
 from .schemas import ClaimAnalysisRequest, IngestRequest
 
@@ -17,6 +18,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+EVIDENCE_DIR = Path(__file__).resolve().parents[1] / "data" / "evidence"
+app.mount("/evidence-files", StaticFiles(directory=EVIDENCE_DIR), name="evidence-files")
 
 @app.get("/health")
 async def health():
@@ -58,6 +61,42 @@ async def ingest(files: list[UploadFile] = File(...)):
             return await ingest_paths(paths)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"RocketRide ingestion failed: {exc}") from exc
+
+
+@app.post("/api/claims/{claim_id}/documents")
+async def ingest_claim_documents(
+    claim_id: str,
+    files: list[UploadFile] = File(...),
+    kinds: list[str] = Form(default=[]),
+):
+    """Extract and index user documents, returning only confirmed ingestion results."""
+    allowed = {".pdf", ".txt", ".json", ".csv", ".docx", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}
+    if not files:
+        raise HTTPException(status_code=400, detail="At least one document is required.")
+    invalid = [item.filename for item in files if Path(item.filename or "").suffix.lower() not in allowed]
+    if invalid:
+        raise HTTPException(status_code=400, detail=f"Unsupported files: {', '.join(invalid)}")
+    try:
+        with tempfile.TemporaryDirectory(prefix=f"drd_{claim_id}_") as folder:
+            paths: list[str] = []
+            documents: list[dict[str, object]] = []
+            for index, item in enumerate(files):
+                name = Path(item.filename or f"document-{index}.txt").name
+                target = Path(folder) / name
+                await asyncio.to_thread(_copy_upload, item, target)
+                paths.append(str(target))
+                documents.append({
+                    "name": name,
+                    "kind": kinds[index] if index < len(kinds) else "Supporting evidence",
+                    "characters": 0,
+                })
+            ingestion = await ingest_paths(paths)
+            sources = ingestion.get("sources", []) if isinstance(ingestion, dict) else []
+            return {"claimId": claim_id, "documents": documents, "sources": sources}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Document extraction or indexing failed: {exc}") from exc
 
 @app.post("/claims/ingest-paths")
 async def ingest_server_paths(request: IngestRequest):

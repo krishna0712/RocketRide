@@ -1,1 +1,86 @@
-{"components":[{"id":"webhook_1","provider":"webhook","config":{"hideForm":true,"mode":"Source","parameters":{},"type":"webhook"},"ui":{"position":{"x":20,"y":180}}},{"id":"parse_1","provider":"parse","config":{},"input":[{"lane":"tags","from":"webhook_1"}],"ui":{"position":{"x":240,"y":100}}},{"id":"ocr_1","provider":"ocr","config":{},"input":[{"lane":"image","from":"parse_1"}],"ui":{"position":{"x":460,"y":20}}},{"id":"anonymize_1","provider":"anonymize_text","config":{},"input":[{"lane":"text","from":"parse_1"},{"lane":"text","from":"ocr_1"}],"ui":{"position":{"x":460,"y":160}}},{"id":"extract_1","provider":"extract_data","config":{"profile":"default","default":{"fields":[{"column":"claim_id","type":"text","defval":""},{"column":"patient_id","type":"text","defval":""},{"column":"insurer","type":"text","defval":""},{"column":"procedure","type":"text","defval":""},{"column":"diagnosis","type":"text","defval":""},{"column":"claim_amount","type":"decimal","defval":""},{"column":"date_of_service","type":"date","defval":""},{"column":"denial_code","type":"text","defval":""},{"column":"denial_reason","type":"text","defval":""},{"column":"denial_date","type":"date","defval":""},{"column":"appeal_deadline","type":"date","defval":""}]},"parameters":{}},"input":[{"lane":"text","from":"anonymize_1"}],"ui":{"position":{"x":680,"y":160}}},{"id":"gemini_1","provider":"llm_gemini","config":{"profile":"models-gemini-3-6-flash","parameters":{},"models-gemini-3-6-flash":{"apikey":"${ROCKETRIDE_GEMINI_KEY}"}},"control":[{"classType":"llm","from":"extract_1"}],"ui":{"position":{"x":680,"y":300}}},{"id":"response_1","provider":"response_answers","config":{"laneName":"claim"},"input":[{"lane":"answers","from":"extract_1"}],"ui":{"position":{"x":900,"y":160}}}],"source":"webhook_1","project_id":"d3fc644e-b756-40e0-863e-27a6a8a2fa78","viewport":{"x":0,"y":0,"zoom":1},"version":1}
+{
+  "components": [
+    {
+      "id": "webhook_1",
+      "provider": "webhook",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "webhook"
+      },
+      "ui": { "position": { "x": 20, "y": 180 } }
+    },
+    {
+      "id": "parse_1",
+      "provider": "parse",
+      "config": {},
+      "input": [{ "lane": "tags", "from": "webhook_1" }],
+      "ui": { "position": { "x": 240, "y": 100 } }
+    },
+    {
+      "id": "ocr_1",
+      "provider": "ocr",
+      "config": {},
+      "input": [{ "lane": "image", "from": "parse_1" }],
+      "ui": { "position": { "x": 460, "y": 20 } }
+    },
+    {
+      "id": "anonymize_1",
+      "provider": "anonymize_text",
+      "config": {},
+      "input": [
+        { "lane": "text", "from": "parse_1" },
+        { "lane": "text", "from": "ocr_1" }
+      ],
+      "ui": { "position": { "x": 460, "y": 160 } }
+    },
+    {
+      "id": "extract_1",
+      "provider": "extract_data",
+      "config": {
+        "profile": "default",
+        "default": {
+          "fields": [
+            { "column": "claim_id", "type": "text", "defval": "" },
+            { "column": "patient_id", "type": "text", "defval": "" },
+            { "column": "insurer", "type": "text", "defval": "" },
+            { "column": "procedure", "type": "text", "defval": "" },
+            { "column": "diagnosis", "type": "text", "defval": "" },
+            { "column": "claim_amount", "type": "decimal", "defval": "" },
+            { "column": "date_of_service", "type": "date", "defval": "" },
+            { "column": "denial_code", "type": "text", "defval": "" },
+            { "column": "denial_reason", "type": "text", "defval": "" },
+            { "column": "denial_date", "type": "date", "defval": "" },
+            { "column": "appeal_deadline", "type": "date", "defval": "" }
+          ]
+        },
+        "parameters": {}
+      },
+      "input": [{ "lane": "text", "from": "anonymize_1" }],
+      "ui": { "position": { "x": 680, "y": 160 } }
+    },
+    {
+      "id": "gemini_1",
+      "provider": "llm_gemini",
+      "config": {
+        "profile": "models-gemini-3-6-flash",
+        "parameters": {},
+        "models-gemini-3-6-flash": { "apikey": "${ROCKETRIDE_GEMINI_KEY}" }
+      },
+      "control": [{ "classType": "llm", "from": "extract_1" }],
+      "ui": { "position": { "x": 680, "y": 300 } }
+    },
+    {
+      "id": "response_1",
+      "provider": "response_answers",
+      "config": { "laneName": "claim" },
+      "input": [{ "lane": "answers", "from": "extract_1" }],
+      "ui": { "position": { "x": 900, "y": 160 } }
+    }
+  ],
+  "source": "webhook_1",
+  "project_id": "d3fc644e-b756-40e0-863e-27a6a8a2fa78",
+  "viewport": { "x": 0, "y": 0, "zoom": 1 },
+  "version": 1
+}

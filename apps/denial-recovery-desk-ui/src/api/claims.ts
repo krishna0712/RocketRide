@@ -18,6 +18,13 @@ export interface RecoveryResult {
 const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
+export const evidenceDocuments = [
+  { title: 'Medicare Claims Processing Manual — Chapter 29', type: 'Appeals Manual', meta: 'CMS · Appeals of Claims Decisions · Rev. 12423', date: 'December 2023', url: `${API_URL}/evidence-files/CMS-Medicare-Claims-Processing-Manual-Ch29-Appeals.pdf` },
+  { title: 'Medicare Parts A & B Appeals Process', type: 'CMS Booklet', meta: 'MLN006562 · Five levels of appeal', date: 'September 2025', url: `${API_URL}/evidence-files/CMS-Medicare-Parts-A-B-Appeals-Process.pdf` },
+  { title: 'Interoperability & Prior Authorization Final Rule', type: 'Rule Fact Sheet', meta: 'CMS-0057-F · Payer requirements', date: 'January 2024', url: `${API_URL}/evidence-files/CMS-Prior-Authorization-Final-Rule-Fact-Sheet.pdf` },
+  { title: 'Prior Authorization API Workflow', type: 'Workflow', meta: 'CMS-0057-F · Request and decision flow', date: 'January 2024', url: `${API_URL}/evidence-files/CMS-Prior-Authorization-API-Workflow.pdf` },
+] as const;
+
 export const claims: ClaimRow[] = [
   { id: 'CLM-1001', insurer: 'ABC Insurance', denial: 'Prior Authorization', amount: 200000, recovery: 98, deadline: 'Sep 09', daysRemaining: 13, priority: 'High' },
   { id: 'CLM-1023', insurer: 'Nova Health', denial: 'Medical Necessity', amount: 420000, recovery: 86, deadline: 'Aug 29', daysRemaining: 2, priority: 'High' },

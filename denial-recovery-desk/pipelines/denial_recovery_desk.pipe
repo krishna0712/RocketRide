@@ -1,1 +1,49 @@
-{"components":[{"id":"chat_1","provider":"chat","config":{"hideForm":true,"mode":"Source","parameters":{},"type":"chat"},"ui":{"position":{"x":20,"y":180}}},{"id":"prompt_1","provider":"prompt","config":{"instructions":["You are the Denial Recovery Desk orchestrator. Process supplied claim, denial, policy, clinical, and historical documents as distinct evidence sets. Build a traceable chain denial requirement -> policy clause -> clinical/documentary evidence -> argument. Use no outside facts. Compute the documented weighted recovery score (25 policy, 20 clinical, 15 completeness, 15 historical, 10 insurer match, 10 contradiction, 5 deadline). Deadline: green >15 days, yellow 5-15, red <5; unknown dates require manual verification. Generate an appeal only if evidence and policy support it. Always require human review and never authorize submission. Return one strict JSON object matching keys claim, denial, policy_analysis, evidence, historical_analysis, evidence_chain, recovery_assessment, recommended_action, appeal, deadline, human_review, sources, safety. For medical necessity or clinical interpretation route clinician; coding route coder; administrative issues route billing_analyst. Unknown facts must be null or Evidence not found. Calculate days_remaining strictly as appeal_deadline minus supplied analysis_date; never use denial_date as the calculation baseline."],"parameters":{}},"input":[{"lane":"questions","from":"chat_1"}],"ui":{"position":{"x":260,"y":180}}},{"id":"gemini_1","provider":"llm_gemini","config":{"profile":"models-gemini-3-6-flash","parameters":{},"models-gemini-3-6-flash":{"apikey":"${ROCKETRIDE_GEMINI_KEY}"}},"input":[{"lane":"questions","from":"prompt_1"}],"ui":{"position":{"x":500,"y":180}}},{"id":"response_1","provider":"response_answers","config":{"laneName":"denial_recovery_result"},"input":[{"lane":"answers","from":"gemini_1"}],"ui":{"position":{"x":740,"y":180}}}],"source":"chat_1","project_id":"954ebcd0-6e3c-4d54-83a3-1fdc90e4dd95","viewport":{"x":0,"y":0,"zoom":1},"version":1}
+{
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat"
+      },
+      "ui": { "position": { "x": 20, "y": 180 } }
+    },
+    {
+      "id": "prompt_1",
+      "provider": "prompt",
+      "config": {
+        "instructions": [
+          "Analyze only the supplied claim, denial, policy, clinical, and historical evidence. Use no outside facts. Return compact JSON only, targeting at most 450 output tokens. Include: claim identifiers and amount; denial code/category/reason; up to 3 evidence items with source id and one short exact excerpt; missing_evidence; recovery_assessment with score and awarded points for policy 25, clinical 20, completeness 15, history 15, insurer match 10, contradiction 10, deadline 5; recommended_action; deadline; human_review role; safety. Do not generate appeal prose during analysis. Always require human review and never authorize submission. Unknown facts must be null or 'Evidence not found'. For medical necessity route clinician; coding route coder; administrative issues route billing_analyst. Compute days_remaining as appeal_deadline minus analysis_date. Never describe the score as a probability."
+        ],
+        "parameters": {}
+      },
+      "input": [{ "lane": "questions", "from": "chat_1" }],
+      "ui": { "position": { "x": 260, "y": 180 } }
+    },
+    {
+      "id": "gemini_1",
+      "provider": "llm_gemini",
+      "config": {
+        "profile": "models-gemini-3-6-flash",
+        "parameters": {},
+        "models-gemini-3-6-flash": { "apikey": "${ROCKETRIDE_GEMINI_KEY}" }
+      },
+      "input": [{ "lane": "questions", "from": "prompt_1" }],
+      "ui": { "position": { "x": 500, "y": 180 } }
+    },
+    {
+      "id": "response_1",
+      "provider": "response_answers",
+      "config": { "laneName": "denial_recovery_result" },
+      "input": [{ "lane": "answers", "from": "gemini_1" }],
+      "ui": { "position": { "x": 740, "y": 180 } }
+    }
+  ],
+  "source": "chat_1",
+  "project_id": "954ebcd0-6e3c-4d54-83a3-1fdc90e4dd95",
+  "viewport": { "x": 0, "y": 0, "zoom": 1 },
+  "version": 1
+}

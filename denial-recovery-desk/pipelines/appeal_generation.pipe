@@ -1,1 +1,49 @@
-{"components":[{"id":"chat_1","provider":"chat","config":{"hideForm":true,"mode":"Source","parameters":{},"type":"chat"},"ui":{"position":{"x":20,"y":160}}},{"id":"prompt_1","provider":"prompt","config":{"instructions":["Generate an appeal draft only when the supplied assessment recommends appeal. Ground every factual statement in supplied sources. Include claim details, challenged denial, factual explanation, policy justification, clinical/documentary support, requested action, and supporting-document list. Explicitly mark missing evidence. Return JSON with generated, draft, supporting_documents, citations, human_review_required:true, submission_authorized:false."],"parameters":{}},"input":[{"lane":"questions","from":"chat_1"}],"ui":{"position":{"x":240,"y":160}}},{"id":"gemini_1","provider":"llm_gemini","config":{"profile":"models-gemini-3-6-flash","parameters":{},"models-gemini-3-6-flash":{"apikey":"${ROCKETRIDE_GEMINI_KEY}"}},"input":[{"lane":"questions","from":"prompt_1"}],"ui":{"position":{"x":460,"y":160}}},{"id":"response_1","provider":"response_answers","config":{"laneName":"appeal"},"input":[{"lane":"answers","from":"gemini_1"}],"ui":{"position":{"x":680,"y":160}}}],"source":"chat_1","project_id":"2f4bb4a3-64fd-4a18-87e7-84af707484cc","viewport":{"x":0,"y":0,"zoom":1},"version":1}
+{
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat"
+      },
+      "ui": { "position": { "x": 20, "y": 160 } }
+    },
+    {
+      "id": "prompt_1",
+      "provider": "prompt",
+      "config": {
+        "instructions": [
+          "Generate an appeal only when the supplied assessment recommends APPEAL and no required evidence is missing. Use only supplied sources. Keep the letter under 550 words and target at most 900 output tokens. Cite source ids inline. Return compact JSON with generated, draft, supporting_documents, citations, human_review_required:true, submission_authorized:false. Never repeat evidence passages beyond the minimum needed."
+        ],
+        "parameters": {}
+      },
+      "input": [{ "lane": "questions", "from": "chat_1" }],
+      "ui": { "position": { "x": 240, "y": 160 } }
+    },
+    {
+      "id": "gemini_1",
+      "provider": "llm_gemini",
+      "config": {
+        "profile": "models-gemini-3-6-flash",
+        "parameters": {},
+        "models-gemini-3-6-flash": { "apikey": "${ROCKETRIDE_GEMINI_KEY}" }
+      },
+      "input": [{ "lane": "questions", "from": "prompt_1" }],
+      "ui": { "position": { "x": 460, "y": 160 } }
+    },
+    {
+      "id": "response_1",
+      "provider": "response_answers",
+      "config": { "laneName": "appeal" },
+      "input": [{ "lane": "answers", "from": "gemini_1" }],
+      "ui": { "position": { "x": 680, "y": 160 } }
+    }
+  ],
+  "source": "chat_1",
+  "project_id": "2f4bb4a3-64fd-4a18-87e7-84af707484cc",
+  "viewport": { "x": 0, "y": 0, "zoom": 1 },
+  "version": 1
+}

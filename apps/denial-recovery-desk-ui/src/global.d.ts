@@ -16,7 +16,13 @@ declare module '*.pipe' {
 declare module '*.css';
 
 interface ImportMetaEnv {
+	readonly VITE_WS_ENABLED?: string;
 	readonly VITE_API_URL?: string;
+	readonly VITE_ROCKETRIDE_URL?: string;
+	readonly VITE_AI_API_URL?: string;
+	readonly VITE_VECTOR_DB_URL?: string;
+	readonly VITE_AUTH_API_URL?: string;
+	readonly VITE_STORAGE_URL?: string;
 	readonly VITE_DEMO_MODE?: string;
 }
 
